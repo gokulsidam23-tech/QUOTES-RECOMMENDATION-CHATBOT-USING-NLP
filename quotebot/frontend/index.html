@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuoteBot — Your Mood Companion</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-mark">✦</div>
+        <span class="logo-name">QuoteBot</span>
+      </div>
+
+      <nav class="nav-section">
+        <p class="nav-label">Quote Categories</p>
+        <button class="nav-btn" data-cat="motivation">
+          <i class="fas fa-rocket"></i><span>Motivation</span>
+          <div class="nav-badge">30+</div>
+        </button>
+        <button class="nav-btn" data-cat="success">
+          <i class="fas fa-trophy"></i><span>Success</span>
+          <div class="nav-badge">20+</div>
+        </button>
+        <button class="nav-btn" data-cat="love">
+          <i class="fas fa-heart"></i><span>Love</span>
+          <div class="nav-badge">20+</div>
+        </button>
+        <button class="nav-btn" data-cat="humor">
+          <i class="fas fa-smile-wink"></i><span>Humor</span>
+          <div class="nav-badge">15+</div>
+        </button>
+        <button class="nav-btn" data-cat="inspiration">
+          <i class="fas fa-lightbulb"></i><span>Inspiration</span>
+          <div class="nav-badge">15+</div>
+        </button>
+        <button class="nav-btn" data-cat="wisdom">
+          <i class="fas fa-brain"></i><span>Wisdom</span>
+          <div class="nav-badge">10+</div>
+        </button>
+      </nav>
+
+      <nav class="nav-section">
+        <p class="nav-label">How Are You Feeling?</p>
+        <div class="emotion-grid">
+          <button class="emo-btn" data-emo="happy">😊 Happy</button>
+          <button class="emo-btn" data-emo="sad">😢 Sad</button>
+          <button class="emo-btn" data-emo="stressed">😰 Stressed</button>
+          <button class="emo-btn" data-emo="excited">🎉 Excited</button>
+          <button class="emo-btn" data-emo="tired">😴 Tired</button>
+          <button class="emo-btn" data-emo="anxious">😟 Anxious</button>
+          <button class="emo-btn" data-emo="lonely">🫂 Lonely</button>
+          <button class="emo-btn" data-emo="romantic">💕 Romantic</button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="footer-btn" id="dailyQuoteBtn"><i class="fas fa-calendar-day"></i> Daily Quote</button>
+        <button class="footer-btn" id="randomBtn"><i class="fas fa-random"></i> Random</button>
+        <button class="footer-btn danger" id="clearBtn"><i class="fas fa-trash"></i> Clear Chat</button>
+      </div>
+    </aside>
+
+    <!-- ── Main ── -->
+    <main class="main">
+
+      <!-- Header -->
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+        <div class="topbar-center">
+          <span class="topbar-title">QuoteBot</span>
+          <span class="topbar-sub">NLP-Powered Inspiration</span>
+        </div>
+        <div class="status-pill" id="statusPill">
+          <span class="status-dot"></span>
+          <span id="statusText">Online</span>
+        </div>
+      </header>
+
+      <!-- Chat -->
+      <div class="chat-wrap">
+
+        <!-- Welcome screen -->
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon">✦</div>
+          <h1 class="welcome-title">Welcome to QuoteBot</h1>
+          <p class="welcome-sub">Your personal source of inspiration. Tell me how you feel or what kind of quote you need.</p>
+          <div class="cards">
+            <div class="card" data-msg="motivate me">
+              <div class="card-icon"><i class="fas fa-rocket"></i></div>
+              <h3>Need Motivation</h3>
+              <p>Get inspired to achieve your goals</p>
+            </div>
+            <div class="card" data-msg="tell me a joke">
+              <div class="card-icon"><i class="fas fa-smile-wink"></i></div>
+              <h3>Lighten the Mood</h3>
+              <p>Enjoy some humor and wit</p>
+            </div>
+            <div class="card" data-msg="i feel sad">
+              <div class="card-icon"><i class="fas fa-heart"></i></div>
+              <h3>Feeling Sad</h3>
+              <p>Find comfort and hope</p>
+            </div>
+            <div class="card" data-msg="give me a love quote">
+              <div class="card-icon"><i class="fas fa-heart-circle-plus"></i></div>
+              <h3>Love &amp; Romance</h3>
+              <p>Sweet words for someone special</p>
+            </div>
+            <div class="card" data-msg="success quote">
+              <div class="card-icon"><i class="fas fa-trophy"></i></div>
+              <h3>Success Stories</h3>
+              <p>Learn from the best</p>
+            </div>
+            <div class="card" data-msg="give me wisdom">
+              <div class="card-icon"><i class="fas fa-brain"></i></div>
+              <h3>Words of Wisdom</h3>
+              <p>Philosophical thoughts to ponder</p>
+            </div>
+          </div>
+          <p class="quote-count-hint"><i class="fas fa-database"></i> 100+ quotes across 6 categories</p>
+        </div>
+
+        <!-- Messages -->
+        <div class="messages hidden" id="messages"></div>
+
+        <!-- Typing indicator -->
+        <div class="typing hidden" id="typing">
+          <div class="typing-avatar">✦</div>
+          <div class="typing-bubble">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <!-- Quick actions (shown after first message) -->
+        <div class="quick-actions hidden" id="quickActions">
+          <button class="quick-btn" data-msg="another one"><i class="fas fa-redo-alt"></i> Another</button>
+          <button class="quick-btn" data-msg="random quote"><i class="fas fa-random"></i> Random</button>
+          <button class="quick-btn" data-msg="daily quote"><i class="fas fa-calendar-day"></i> Daily</button>
+          <button class="quick-btn" data-msg="motivate me"><i class="fas fa-rocket"></i> Motivate</button>
+          <button class="quick-btn" data-msg="tell me a joke"><i class="fas fa-smile-wink"></i> Joke</button>
+        </div>
+      </div>
+
+      <!-- Input -->
+      <div class="input-bar">
+        <button class="input-icon-btn" id="voiceBtn" title="Voice Input"><i class="fas fa-microphone"></i></button>
+        <input
+          type="text"
+          id="userInput"
+          class="input-field"
+          placeholder="Type 'motivate me', 'i feel sad', 'love quote', 'quotes by Einstein'..."
+          autocomplete="off"
+        />
+        <button class="input-icon-btn" id="emojiBtn" title="Add Emoji"><i class="fas fa-face-smile"></i></button>
+        <button class="send-btn" id="sendBtn"><i class="fas fa-paper-plane"></i></button>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

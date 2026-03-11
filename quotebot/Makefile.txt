@@ -1,0 +1,49 @@
+# QuoteBot — Makefile Commands
+# Copy these commands to run in your terminal
+
+# ── Quick Start ──────────────────────────────────────
+# Install dependencies
+install:
+    pip install -r requirements.txt
+
+# Run Flask server (recommended)
+run:
+    python app.py
+
+# Run on a custom port
+run-port:
+    PORT=8080 python app.py
+
+# ── Rasa (optional) ──────────────────────────────────
+# Train Rasa model
+rasa-train:
+    rasa train
+
+# Run Rasa server
+rasa-run:
+    rasa run --enable-api --cors "*" --port 5005
+
+# Run Rasa action server
+rasa-actions:
+    rasa run actions --port 5055
+
+# Run Rasa tests
+rasa-test:
+    rasa test
+
+# Interactive Rasa shell
+rasa-shell:
+    rasa shell
+
+# ── Utilities ─────────────────────────────────────────
+# Clean duplicate quotes
+clean-quotes:
+    python actions/clean_quotes.py
+
+# Check server health
+health:
+    curl http://localhost:5005/health
+
+# Check quote stats
+stats:
+    curl http://localhost:5005/stats

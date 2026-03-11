@@ -1,0 +1,66 @@
+version: "3.1"
+
+# End-to-end test stories for QuoteBot
+# Run with: rasa test
+
+stories:
+- story: test greet and motivation
+  steps:
+  - user: |
+      hey
+    intent: greet
+  - action: utter_greet
+  - user: |
+      motivate me
+    intent: ask_motivation
+  - action: action_send_quote
+
+- story: test mood sad flow
+  steps:
+  - user: |
+      i feel sad
+    intent: mood_unhappy
+  - action: action_send_quote_by_emotion
+  - user: |
+      another one
+    intent: another_quote
+  - action: action_another_quote
+
+- story: test humor then goodbye
+  steps:
+  - user: |
+      tell me a joke
+    intent: ask_humor
+  - action: action_send_quote
+  - user: |
+      bye
+    intent: goodbye
+  - action: utter_goodbye
+
+- story: test love quote
+  steps:
+  - user: |
+      give me a love quote
+    intent: ask_love
+  - action: action_send_quote
+
+- story: test wisdom
+  steps:
+  - user: |
+      give me wisdom
+    intent: ask_wisdom
+  - action: action_send_quote
+
+- story: test bot identity
+  steps:
+  - user: |
+      are you a bot
+    intent: bot_challenge
+  - action: utter_iamabot
+
+- story: test fallback
+  steps:
+  - user: |
+      asdfghjkl
+    intent: nlu_fallback
+  - action: utter_fallback

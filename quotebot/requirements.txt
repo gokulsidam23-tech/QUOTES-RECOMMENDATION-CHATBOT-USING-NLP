@@ -1,0 +1,12 @@
+# QuoteBot — Python dependencies
+# Install with: pip install -r requirements.txt
+
+flask>=2.3.0
+flask-cors>=4.0.0
+
+# Optional — only needed if using the full Rasa stack
+# rasa>=3.6.0
+# rasa-sdk>=3.6.0
+
+# Utilities
+python-dotenv>=1.0.0
